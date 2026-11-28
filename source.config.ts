@@ -1,4 +1,5 @@
 import { defineConfig, defineDocs } from 'fumadocs-mdx/config'
+import { remarkGithubAlerts } from './lib/remark-github-alerts'
 import { remarkMarkdownExport } from './lib/markdown-export'
 
 const codeThemes = {
@@ -15,6 +16,6 @@ export default defineConfig({
   mdxOptions: {
     rehypeCodeOptions: { themes: codeThemes },
     remarkImageOptions: false,
-    remarkPlugins: [remarkMarkdownExport],
+    remarkPlugins: [remarkGithubAlerts, remarkMarkdownExport],
   },
 })

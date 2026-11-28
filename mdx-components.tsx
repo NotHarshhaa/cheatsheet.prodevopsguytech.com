@@ -8,6 +8,7 @@ import { TypeTable } from 'fumadocs-ui/components/type-table'
 import type { ComponentProps } from 'react'
 import type { MDXComponents } from 'mdx/types'
 import { AgentPrompt } from '@/components/agent-prompt'
+import { DocsImage } from '@/components/docs-image'
 import { Flow, FlowStep } from '@/components/flow'
 
 /** A dashed box with a solid colored edge, after Better Auth's notes. */
@@ -38,19 +39,10 @@ function Card({ className, ...props }: ComponentProps<typeof BaseCard>) {
 
 /**
  * Cheatsheets feature remote images (Imgur, Postimg, etc.) with dynamic dimensions.
- * Using an un-opinionated responsive HTML <img> prevents Next.js missing width/height
- * runtime errors and remote domain restrictions while adhering to the site's blueprint aesthetic.
+ * DocsImage provides a blueprint frame and a graceful fallback if a third-party host fails.
  */
-function ImageComponent({ className, alt, ...props }: ComponentProps<'img'>) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      {...props}
-      alt={alt ?? ''}
-      className={`my-4 h-auto max-w-full rounded-none border border-fd-border ${className ?? ''}`}
-      loading="lazy"
-    />
-  )
+function ImageComponent(props: ComponentProps<'img'>) {
+  return <DocsImage {...props} />
 }
 
 export function getMDXComponents(components?: MDXComponents) {

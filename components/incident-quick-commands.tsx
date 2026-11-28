@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { Copy, Check, Terminal, AlertCircle } from 'lucide-react'
+import Link from 'next/link'
+import { Copy, Check, ArrowUpRight } from 'lucide-react'
+import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button'
 
 interface IncidentCommand {
   tool: string
@@ -9,6 +11,7 @@ interface IncidentCommand {
   command: string
   description: string
   tag: string
+  href: string
 }
 
 const COMMANDS: IncidentCommand[] = [
@@ -18,6 +21,7 @@ const COMMANDS: IncidentCommand[] = [
     command: 'kubectl get pods -A --field-selector=status.phase!=Running',
     description: 'Filter across all namespaces to pinpoint CrashLoopBackOff and Pending pods.',
     tag: 'TRIAGE',
+    href: '/docs/containerization/kubernetes',
   },
   {
     tool: 'Docker',
@@ -25,13 +29,15 @@ const COMMANDS: IncidentCommand[] = [
     command: 'docker system prune -a --volumes -f',
     description: 'Remove stopped containers, unused networks, dangling images, and build cache.',
     tag: 'CLEANUP',
+    href: '/docs/containerization/docker',
   },
   {
     tool: 'Terraform',
     title: 'Force Release State Lock',
     command: 'terraform force-unlock <LOCK_ID>',
-    description: 'Override stuck DynamoDB or remote state lock after an interrupted pipeline.',
+    description: 'Override a stuck DynamoDB or remote state lock after an interrupted pipeline.',
     tag: 'STATE',
+    href: '/docs/infrastructure-management/terraform',
   },
   {
     tool: 'Prometheus',
@@ -39,68 +45,127 @@ const COMMANDS: IncidentCommand[] = [
     command: 'sum(increase(container_cpu_cfs_throttled_periods_total[5m])) by (pod)',
     description: 'Calculate throttling frequency across Kubernetes pods to tune CPU limits.',
     tag: 'PROMQL',
+    href: '/docs/monitoring/prometheus',
+  },
+  {
+    tool: 'Vault',
+    title: 'Revoke Compromised Token Lease',
+    command: 'vault lease revoke -prefix <PATH_PREFIX>',
+    description: 'Immediately revoke all dynamic secrets and active leases under a secrets path.',
+    tag: 'SECURITY',
+    href: '/docs/security/hashicorp-vault',
+  },
+  {
+    tool: 'Git',
+    title: 'Recover Lost Commit Reflog',
+    command: 'git reflog --date=relative && git reset --hard HEAD@{1}',
+    description: 'Inspect recent HEAD movements and restore a branch after an accidental reset.',
+    tag: 'RECOVERY',
+    href: '/docs/version-control/github',
   },
 ]
 
-export function IncidentQuickCommands() {
-  const [copiedIdx, setCopiedIdx] = useState<number | null>(null)
+const TOOLS = ['All', ...Array.from(new Set(COMMANDS.map((c) => c.tool)))]
 
-  const copyCommand = (cmd: string, idx: number) => {
-    navigator.clipboard.writeText(cmd)
-    setCopiedIdx(idx)
-    setTimeout(() => setCopiedIdx(null), 2000)
-  }
+function CommandCard({ item }: { item: IncidentCommand }) {
+  const [copied, onCopy] = useCopyButton(async () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      await navigator.clipboard.writeText(item.command)
+    }
+  })
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {COMMANDS.map((item, idx) => {
-        const isCopied = copiedIdx === idx
-        return (
-          <div
-            key={item.title}
-            className="group relative border border-fd-border bg-fd-card p-5 transition-colors hover:border-fd-primary/50 hover:bg-fd-background"
+    <div className="group flex flex-col justify-between bg-fd-background p-5 sm:p-6 transition-colors hover:bg-fd-card/60">
+      <div>
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <span className="border border-fd-border bg-fd-card px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-fd-primary">
+            {item.tool} // {item.tag}
+          </span>
+          <button
+            type="button"
+            onClick={onCopy}
+            aria-label={copied ? `Copied ${item.title}` : `Copy ${item.title}`}
+            className="pressable flex items-center gap-1 border border-fd-border bg-fd-card px-2 py-0.5 font-mono text-[10px] text-fd-muted-foreground transition-colors hover:border-fd-primary hover:text-fd-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring cursor-pointer"
           >
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-fd-primary font-semibold border border-fd-border bg-fd-background px-1.5 py-0.5">
-                {item.tool} // {item.tag}
-              </span>
-              <button
-                type="button"
-                onClick={() => copyCommand(item.command, idx)}
-                className="flex items-center gap-1 border border-fd-border bg-fd-background px-2 py-0.5 font-mono text-[10px] text-fd-muted-foreground hover:text-fd-foreground hover:border-fd-primary transition-colors cursor-pointer"
-                title="Copy command"
-              >
-                {isCopied ? (
-                  <>
-                    <Check className="size-3 text-emerald-500" />
-                    <span className="text-emerald-500 uppercase font-semibold">Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="size-3" />
-                    <span className="uppercase">Copy</span>
-                  </>
-                )}
-              </button>
-            </div>
+            {copied ? (
+              <>
+                <Check className="size-3 text-emerald-500" />
+                <span className="text-emerald-500 uppercase font-semibold">Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="size-3" />
+                <span className="uppercase">Copy</span>
+              </>
+            )}
+          </button>
+        </div>
 
-            <h3 className="font-mono text-sm font-semibold text-fd-foreground mb-1">
-              {item.title}
-            </h3>
+        <h3 className="font-mono text-sm font-semibold text-fd-foreground">{item.title}</h3>
+        <p className="mt-1.5 text-xs leading-relaxed text-fd-muted-foreground">
+          {item.description}
+        </p>
+      </div>
 
-            <p className="text-xs text-fd-muted-foreground leading-relaxed mb-3">
-              {item.description}
-            </p>
+      <div className="mt-4 space-y-2.5">
+        <div className="overflow-x-auto border border-fd-border bg-fd-card px-3 py-2 font-mono text-xs text-fd-foreground">
+          <code className="whitespace-nowrap">
+            <span className="me-1.5 font-bold text-fd-primary select-none">$</span>
+            {item.command}
+          </code>
+        </div>
+        <div className="flex justify-end">
+          <Link
+            href={item.href}
+            className="inline-flex items-center gap-1 font-mono text-[11px] text-fd-muted-foreground transition-colors hover:text-fd-primary"
+          >
+            <span>Full {item.tool} runbook</span>
+            <ArrowUpRight className="size-3" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}
 
-            <div className="overflow-x-auto border border-fd-border bg-fd-muted/30 px-3 py-2 font-mono text-xs text-fd-foreground">
-              <code>
-                <span className="text-fd-primary select-none me-1.5">$</span>
-                {item.command}
-              </code>
-            </div>
-          </div>
-        )
-      })}
+export function IncidentQuickCommands() {
+  const [selectedTool, setSelectedTool] = useState('All')
+  const visible =
+    selectedTool === 'All' ? COMMANDS : COMMANDS.filter((c) => c.tool === selectedTool)
+
+  return (
+    <div className="space-y-4">
+      <div
+        role="tablist"
+        aria-label="Filter incident commands by tool"
+        className="flex flex-wrap items-center gap-1.5"
+      >
+        {TOOLS.map((tool) => {
+          const active = selectedTool === tool
+          return (
+            <button
+              key={tool}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setSelectedTool(tool)}
+              className={`border px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring cursor-pointer ${
+                active
+                  ? 'border-fd-primary bg-fd-primary text-fd-primary-foreground font-semibold'
+                  : 'border-fd-border bg-fd-card text-fd-muted-foreground hover:border-fd-primary/50 hover:text-fd-foreground'
+              }`}
+            >
+              {tool}
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="grid-cells grid-cols-1 md:grid-cols-2">
+        {visible.map((item) => (
+          <CommandCard key={item.title} item={item} />
+        ))}
+      </div>
     </div>
   )
 }

@@ -5,8 +5,7 @@ export const dynamic = 'force-static'
 
 export function GET() {
   return ogImage({
-    title: site.description,
-    description:
-      'Typed events, Standard Webhooks signing, and transactional publish on PostgreSQL.',
+    title: 'Production DevOps Command Cheatsheets',
+    description: site.description,
   })
 }

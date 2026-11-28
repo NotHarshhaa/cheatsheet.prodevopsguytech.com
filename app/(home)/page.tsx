@@ -9,23 +9,18 @@ import {
   Network,
   BarChart2,
   ArrowRight,
-  Search,
-  BookOpen,
-  Zap,
-  Layers,
   Sparkles,
-  ExternalLink,
-  Cpu,
+  Zap,
   CheckCircle2,
-  Workflow,
-  Lock,
-  ShieldCheck,
-  Check,
+  CopyCheck,
+  Bot,
+  Search,
 } from 'lucide-react'
 import { GithubIcon } from '@/components/icons'
 import { HeroTerminal } from '@/components/hero-terminal'
 import { IncidentQuickCommands } from '@/components/incident-quick-commands'
 import { CliCopyBox } from '@/components/cli-copy-box'
+import { SearchTrigger } from '@/components/search-trigger'
 import { button } from '@/lib/button'
 import { site } from '@/lib/site'
 
@@ -35,8 +30,16 @@ const CATEGORIES = [
     slug: 'containerization',
     title: 'Containerization & K8s',
     icon: Box,
-    description: 'Docker engine commands, multi-stage builds, kubectl references, and Helm package deployment.',
-    tools: ['Docker', 'Kubernetes', 'Helm', 'Podman', 'CRI-O', 'OpenShift'],
+    description:
+      'Docker engine commands, multi-stage builds, kubectl references, and Helm package deployment.',
+    tools: [
+      { name: 'Docker', href: '/docs/containerization/docker' },
+      { name: 'Kubernetes', href: '/docs/containerization/kubernetes' },
+      { name: 'Helm', href: '/docs/containerization/helm' },
+      { name: 'Podman', href: '/docs/containerization/podman' },
+      { name: 'CRI-O', href: '/docs/containerization/cri-o' },
+      { name: 'OpenShift', href: '/docs/containerization/openshift' },
+    ],
     link: '/docs/containerization/docker',
   },
   {
@@ -44,8 +47,14 @@ const CATEGORIES = [
     slug: 'ci-cd',
     title: 'CI/CD Automation',
     icon: Terminal,
-    description: 'Workflow syntax, matrix testing, self-hosted runners, artifact uploads, and deploy stages.',
-    tools: ['GitHub Actions', 'GitLab CI', 'Jenkins', 'CircleCI'],
+    description:
+      'Workflow syntax, matrix testing, self-hosted runners, artifact uploads, and deploy stages.',
+    tools: [
+      { name: 'GitHub Actions', href: '/docs/ci-cd/github-actions' },
+      { name: 'GitLab CI', href: '/docs/ci-cd/gitlab-ci' },
+      { name: 'Jenkins', href: '/docs/ci-cd/jenkins' },
+      { name: 'CircleCI', href: '/docs/ci-cd/circleci' },
+    ],
     link: '/docs/ci-cd/github-actions',
   },
   {
@@ -53,8 +62,15 @@ const CATEGORIES = [
     slug: 'cloud',
     title: 'Cloud Architecture',
     icon: Cloud,
-    description: 'AWS CLI reference, Azure ARM templates, gcloud commands, EKS clusters, and Terraform on AWS.',
-    tools: ['AWS', 'Microsoft Azure', 'Google Cloud', 'EKS on AWS', 'Terraform on AWS'],
+    description:
+      'AWS CLI reference, Azure ARM templates, gcloud commands, EKS clusters, and Terraform on AWS.',
+    tools: [
+      { name: 'AWS', href: '/docs/cloud/aws' },
+      { name: 'Microsoft Azure', href: '/docs/cloud/azure' },
+      { name: 'Google Cloud', href: '/docs/cloud/gcp' },
+      { name: 'EKS on AWS', href: '/docs/cloud/kubernetes-on-aws' },
+      { name: 'Terraform on AWS', href: '/docs/cloud/terraform-on-aws' },
+    ],
     link: '/docs/cloud/aws',
   },
   {
@@ -62,8 +78,14 @@ const CATEGORIES = [
     slug: 'infrastructure-management',
     title: 'Infrastructure as Code',
     icon: Server,
-    description: 'Terraform state locking, declarative HCL modules, Ansible playbooks, Chef recipes, and Puppet.',
-    tools: ['Terraform', 'Ansible', 'Chef', 'Puppet'],
+    description:
+      'Terraform state locking, declarative HCL modules, Ansible playbooks, Chef recipes, and Puppet.',
+    tools: [
+      { name: 'Terraform', href: '/docs/infrastructure-management/terraform' },
+      { name: 'Ansible', href: '/docs/infrastructure-management/ansible' },
+      { name: 'Chef', href: '/docs/infrastructure-management/chef' },
+      { name: 'Puppet', href: '/docs/infrastructure-management/puppet' },
+    ],
     link: '/docs/infrastructure-management/terraform',
   },
   {
@@ -71,8 +93,13 @@ const CATEGORIES = [
     slug: 'version-control',
     title: 'Version Control',
     icon: GitBranch,
-    description: 'Trunk-based Git workflows, interactive rebase, branch permissions, and repository hooks.',
-    tools: ['GitHub', 'GitLab', 'Bitbucket'],
+    description:
+      'Trunk-based Git workflows, interactive rebase, branch permissions, and repository hooks.',
+    tools: [
+      { name: 'GitHub & Git', href: '/docs/version-control/github' },
+      { name: 'GitLab', href: '/docs/version-control/gitlab' },
+      { name: 'Bitbucket', href: '/docs/version-control/bitbucket' },
+    ],
     link: '/docs/version-control/github',
   },
   {
@@ -80,8 +107,14 @@ const CATEGORIES = [
     slug: 'security',
     title: 'Security & Secrets',
     icon: Shield,
-    description: 'HashiCorp Vault dynamic engines, Trivy vulnerability scanning, and SonarQube static analysis.',
-    tools: ['HashiCorp Vault', 'Trivy', 'SonarQube', 'AquaSec'],
+    description:
+      'HashiCorp Vault dynamic engines, Trivy vulnerability scanning, and SonarQube static analysis.',
+    tools: [
+      { name: 'HashiCorp Vault', href: '/docs/security/hashicorp-vault' },
+      { name: 'Trivy', href: '/docs/security/trivy' },
+      { name: 'SonarQube', href: '/docs/security/sonarqube' },
+      { name: 'AquaSec', href: '/docs/security/aquasec' },
+    ],
     link: '/docs/security/hashicorp-vault',
   },
   {
@@ -89,8 +122,14 @@ const CATEGORIES = [
     slug: 'networking',
     title: 'Networking & Mesh',
     icon: Network,
-    description: 'Istio traffic management, Consul service discovery, Envoy proxy filters, and Linkerd mTLS.',
-    tools: ['Istio', 'Consul', 'Envoy', 'Linkerd'],
+    description:
+      'Istio traffic management, Consul service discovery, Envoy proxy filters, and Linkerd mTLS.',
+    tools: [
+      { name: 'Istio', href: '/docs/networking/istio' },
+      { name: 'Consul', href: '/docs/networking/consul' },
+      { name: 'Envoy', href: '/docs/networking/envoy' },
+      { name: 'Linkerd', href: '/docs/networking/linkerd' },
+    ],
     link: '/docs/networking/istio',
   },
   {
@@ -98,17 +137,24 @@ const CATEGORIES = [
     slug: 'monitoring',
     title: 'Observability & Metrics',
     icon: BarChart2,
-    description: 'Prometheus PromQL queries, Grafana visualization dashboards, ELK stack, and AWS CloudWatch.',
-    tools: ['Prometheus', 'Grafana', 'ELK Stack', 'CloudWatch', 'Nagios'],
+    description:
+      'Prometheus PromQL queries, Grafana visualization dashboards, ELK stack, and AWS CloudWatch.',
+    tools: [
+      { name: 'Prometheus', href: '/docs/monitoring/prometheus' },
+      { name: 'Grafana', href: '/docs/monitoring/grafana' },
+      { name: 'ELK Stack', href: '/docs/monitoring/elk-stack' },
+      { name: 'CloudWatch', href: '/docs/monitoring/cloudwatch' },
+      { name: 'Nagios', href: '/docs/monitoring/nagios' },
+    ],
     link: '/docs/monitoring/prometheus',
   },
 ]
 
 const STATS = [
-  { value: '35+', label: 'Verified Tools', detail: 'Production-ready cheatsheets', tag: 'SYS.CATALOG' },
-  { value: '8', label: 'Architecture Hubs', detail: 'End-to-end DevOps pillars', tag: 'SYS.PILLARS' },
-  { value: '100%', label: 'Verified Syntax', detail: 'Tested commands & templates', tag: 'SYS.VERIFIED' },
-  { value: 'Free', label: 'Open Source', detail: 'MIT licensed & community-backed', tag: 'LICENSE.MIT' },
+  { value: '35', label: 'Tool Cheatsheets', detail: 'Focused CLI & manifest references', tag: 'CATALOG' },
+  { value: '8', label: 'Architecture Hubs', detail: 'End-to-end DevOps disciplines', tag: 'PILLARS' },
+  { value: 'MD + MCP', label: 'Agent Native', detail: 'Raw /docs/*.md, /llms.txt & MCP', tag: 'PROTOCOL' },
+  { value: 'MIT', label: 'Open Source', detail: 'Free and community-maintained', tag: 'LICENSE' },
 ]
 
 const PIPELINE_STAGES = [
@@ -117,8 +163,8 @@ const PIPELINE_STAGES = [
     name: 'Code & VCS',
     icon: GitBranch,
     description: 'Trunk-based branching, interactive rebase, Git hooks & PR reviews.',
-    tools: ['Git', 'GitLab', 'Bitbucket'],
-    link: '/docs/version-control/git',
+    tools: ['Git', 'GitHub', 'GitLab'],
+    link: '/docs/version-control/github',
   },
   {
     stage: '02',
@@ -156,32 +202,40 @@ const PIPELINE_STAGES = [
 
 const FEATURES = [
   {
+    icon: Search,
     title: 'Instant Search',
-    description: 'Press ⌘K or Ctrl+K anywhere to find commands, flags, and templates across all 35+ tools.',
-    detail: 'Full-text indexed client-side',
+    description:
+      'Press ⌘K or Ctrl+K anywhere to find commands, flags, and templates across all 35 cheatsheets.',
+    detail: 'Full-text indexed search',
   },
   {
-    title: 'Verified Terminal Syntax',
-    description: 'Every code snippet is verified against real cloud environments and container engines.',
+    icon: CheckCircle2,
+    title: 'Production Syntax',
+    description:
+      'Concise CLI flags, HCL blocks, and Kubernetes manifests built for day-to-day operations.',
     detail: 'Linux · macOS · Cloud runtimes',
   },
   {
+    icon: Bot,
     title: 'LLM & Agent-Friendly',
-    description: 'All cheatsheets are available as clean raw markdown at /docs/*.md and compiled into /llms.txt.',
+    description:
+      'Every cheatsheet is exposed as clean Markdown at /docs/*.md, /llms.txt, and /api/mcp.',
     detail: 'Cursor, Claude & agent ready',
   },
   {
+    icon: CopyCheck,
     title: 'Copy-Ready Manifests',
-    description: 'Production Kubernetes manifests, Dockerfiles, and Terraform blocks ready for deployment.',
+    description:
+      'Hardened Dockerfiles, GitHub Actions pipelines, and Terraform templates ready to adapt.',
     detail: 'Zero boilerplate friction',
   },
 ]
 
 const HERO_HIGHLIGHTS = [
-  '⚡ 100% Tested Syntax',
-  '☸️ Kubernetes & Multi-Cloud',
-  '📋 1-Click Copy Ready',
-  '🤖 Agent & LLM Native',
+  { icon: CheckCircle2, label: 'Tested CLI Syntax' },
+  { icon: Box, label: 'Kubernetes & Multi-Cloud' },
+  { icon: CopyCheck, label: '1-Click Copy Ready' },
+  { icon: Bot, label: 'Agent & MCP Native' },
 ]
 
 const TRENDING_TAGS = [
@@ -218,81 +272,63 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-[80rem] border-x border-fd-border bg-fd-background">
       {/* Top Architectural Telemetry Bar */}
-      <div className="flex flex-wrap items-center justify-between border-b border-fd-border bg-fd-card/40 px-6 py-2.5 font-mono text-[11px] text-fd-muted-foreground uppercase tracking-wider sm:px-10">
+      <div className="flex flex-wrap items-center justify-between border-b border-fd-border bg-fd-card/40 px-6 py-2.5 font-mono text-[11px] uppercase tracking-wider text-fd-muted-foreground sm:px-10">
         <div className="flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-fd-foreground font-semibold">SYS.STATUS // OPERATIONAL</span>
+          <span className="size-1.5 rounded-full bg-emerald-500" />
+          <span className="font-semibold text-fd-foreground">SYS.STATUS // OPERATIONAL</span>
           <span className="text-fd-border">//</span>
-          <span>COVERAGE: 35+ TOOLS</span>
+          <span>35 TOOLS · 8 HUBS</span>
         </div>
-        <div className="hidden sm:flex items-center gap-4 text-[10px]">
-          <span>EDITION: v2.0.0</span>
-          <span>FORMAT: RUNBOOKS & RAW MARKDOWN</span>
-          <span>LICENSE: MIT</span>
+        <div className="hidden items-center gap-4 text-[10px] sm:flex">
+          <span>v{site.version}</span>
+          <span>RAW MARKDOWN &amp; MCP</span>
+          <span>MIT LICENSE</span>
         </div>
       </div>
 
-      {/* Upgraded Hero Section with Blueprint Frame & Grid Background */}
-      <section className="relative border-b border-fd-border overflow-hidden px-6 py-14 sm:px-10 sm:py-20 lg:py-24">
-        {/* Subtle Blueprint Hairline Grid Texture Background */}
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-fd-border px-6 py-14 sm:px-10 sm:py-20 lg:py-22">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] dark:opacity-[0.22] [background-image:linear-gradient(to_right,var(--color-fd-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-fd-border)_1px,transparent_1px)] [background-size:3rem_3rem] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_15%,#000_60%,transparent_100%)]"
         />
 
-        {/* Blueprint Corner Accents */}
-        <div aria-hidden="true" className="pointer-events-none absolute top-3 left-4 font-mono text-[10px] text-fd-muted-foreground/40 select-none">+</div>
-        <div aria-hidden="true" className="pointer-events-none absolute top-3 right-4 font-mono text-[10px] text-fd-muted-foreground/40 select-none">+</div>
-
-        {/* Hero Eyebrow Status Badges */}
-        <div className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em]">
-          <div className="inline-flex items-center gap-1.5 border border-fd-border bg-fd-card px-2.5 py-1 text-fd-foreground shadow-xs">
-            <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-semibold text-fd-primary">SYS.RUNBOOKS</span>
-            <span className="text-fd-border">//</span>
-            <span>PRODUCTION READY</span>
-          </div>
-          <div className="hidden sm:inline-flex items-center gap-1.5 border border-fd-border bg-fd-card/50 px-2.5 py-1 text-fd-muted-foreground">
-            <ShieldCheck className="size-3 text-emerald-500" />
-            <span>35+ INFRASTRUCTURE TOOLS</span>
-          </div>
-        </div>
-
-        {/* Creative Headline UI */}
         <div className="max-w-4xl">
-          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] font-bold tracking-tight text-fd-foreground leading-[1.08]">
-            <span className="block tracking-[-0.03em] text-fd-foreground">
-              Production DevOps
-            </span>
-            <span className="block mt-1.5 sm:mt-2.5 font-display font-extrabold tracking-[-0.03em] bg-gradient-to-r from-fd-primary via-amber-500 to-orange-400 dark:from-fd-primary dark:via-amber-400 dark:to-orange-400 bg-clip-text text-transparent drop-shadow-xs">
-              Command Cheatsheets
-            </span>
+          <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] leading-[1.06] text-fd-foreground sm:text-6xl lg:text-7xl">
+            <span className="block">Production DevOps</span>
+            <span className="mt-1 block text-fd-primary">Command Cheatsheets</span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base sm:text-lg text-fd-muted-foreground leading-relaxed">
-            Battle-tested CLI syntax, cloud infrastructure templates, Kubernetes manifests, and incident runbooks — curated for DevOps engineers and SREs who ship to production.
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-fd-muted-foreground sm:text-lg">
+            Battle-tested CLI syntax, cloud infrastructure templates, Kubernetes manifests, and
+            incident runbooks — curated for DevOps engineers and SREs who ship to production.
           </p>
 
           {/* Operational Highlight Chips */}
           <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs text-fd-muted-foreground">
-            {HERO_HIGHLIGHTS.map((item) => (
-              <span
-                key={item}
-                className="border border-fd-border bg-fd-card/60 px-2.5 py-1 text-fd-foreground"
-              >
-                {item}
-              </span>
-            ))}
+            {HERO_HIGHLIGHTS.map((item) => {
+              const Icon = item.icon
+              return (
+                <span
+                  key={item.label}
+                  className="inline-flex items-center gap-1.5 border border-fd-border bg-fd-card/80 px-2.5 py-1 text-fd-foreground"
+                >
+                  <Icon className="size-3.5 text-fd-primary" />
+                  <span>{item.label}</span>
+                </span>
+              )
+            })}
           </div>
 
-          {/* Action Buttons using .ticks and blueprint style */}
+          {/* Action Buttons + Quick Search Trigger */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link href="/docs" className={button('primary')}>
               <span>Browse All Cheatsheets</span>
               <ArrowRight className="ms-2 size-4" />
             </Link>
+            <SearchTrigger />
             <Link href="/getting-started" className={button('secondary')}>
-              <Sparkles className="me-2 size-4 text-amber-500" />
+              <Sparkles className="me-2 size-4 text-fd-primary" />
               <span>DevOps Roadmap</span>
             </Link>
             <a
@@ -302,26 +338,25 @@ export default function HomePage() {
               className={button('secondary')}
             >
               <GithubIcon className="me-2 size-4" />
-              <span>GitHub (3.5K+)</span>
+              <span>GitHub</span>
             </a>
           </div>
 
-          {/* Raw Agent / CLI Quick Access Bar with 1-Click Copy */}
+          {/* Raw Agent / CLI Quick Access Bar */}
           <div className="mt-8 max-w-2xl">
-            <CliCopyBox
-              command={`curl -sL ${site.url}/llms.txt`}
-              label="Agent & CLI Endpoint"
-            />
+            <CliCopyBox command={`curl -sL ${site.url}/llms.txt`} label="Agent & CLI Endpoint" />
           </div>
 
           {/* Quick Trending Tags Bar */}
           <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-fd-border pt-6 font-mono text-xs">
-            <span className="text-fd-muted-foreground me-1 uppercase tracking-wider text-[11px]">Trending:</span>
+            <span className="me-1 text-[11px] uppercase tracking-wider text-fd-muted-foreground">
+              Quick jump:
+            </span>
             {TRENDING_TAGS.map((tag) => (
               <Link
                 key={tag.label}
                 href={tag.path}
-                className="border border-fd-border bg-fd-card px-2 py-0.5 text-fd-muted-foreground hover:border-fd-primary/50 hover:bg-fd-accent hover:text-fd-foreground transition-colors"
+                className="border border-fd-border bg-fd-card px-2 py-0.5 text-fd-muted-foreground transition-colors hover:border-fd-primary/50 hover:bg-fd-accent hover:text-fd-foreground"
               >
                 #{tag.label}
               </Link>
@@ -329,100 +364,79 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Upgraded Interactive Hero Terminal */}
+        {/* Interactive Hero Terminal */}
         <div className="mt-12 sm:mt-16">
           <HeroTerminal />
-        </div>
-
-        {/* Hero Bottom Hairline Feature Rail */}
-        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-px border border-fd-border bg-fd-border font-mono text-xs">
-          <div className="bg-fd-background p-3 text-center sm:text-left">
-            <span className="text-fd-primary font-bold me-1.5">[01]</span>
-            <span className="text-fd-foreground font-medium">35+ INFRA TOOLS</span>
-          </div>
-          <div className="bg-fd-background p-3 text-center sm:text-left">
-            <span className="text-fd-primary font-bold me-1.5">[02]</span>
-            <span className="text-fd-foreground font-medium">8 ARCHITECTURE HUBS</span>
-          </div>
-          <div className="bg-fd-background p-3 text-center sm:text-left">
-            <span className="text-fd-primary font-bold me-1.5">[03]</span>
-            <span className="text-fd-foreground font-medium">100% COPY-PASTE READY</span>
-          </div>
-          <div className="bg-fd-background p-3 text-center sm:text-left">
-            <span className="text-fd-primary font-bold me-1.5">[04]</span>
-            <span className="text-fd-foreground font-medium">FULL-TEXT ⌘K SEARCH</span>
-          </div>
         </div>
       </section>
 
       {/* Hairline Grid: Metrics & Statistics */}
       <section className="grid-cells cells-4 sm:grid-cols-2 xl:grid-cols-4 border-b border-fd-border">
-        {STATS.map((stat, idx) => (
-          <div key={idx} className="relative p-6 sm:p-8 bg-fd-background">
-            <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-fd-muted-foreground border border-fd-border px-1.5 py-0.5">
+        {STATS.map((stat) => (
+          <div key={stat.label} className="relative bg-fd-background p-6 sm:p-8">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="border border-fd-border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fd-muted-foreground">
                 {stat.tag}
               </span>
             </div>
-            <div className="font-mono text-3xl sm:text-4xl font-medium tracking-tight text-fd-foreground">
+            <div className="font-mono text-3xl font-medium tracking-tight text-fd-foreground sm:text-4xl">
               {stat.value}
             </div>
-            <div className="mt-1 font-mono text-xs uppercase tracking-wider text-fd-primary font-semibold">
+            <div className="mt-1 font-mono text-xs font-semibold uppercase tracking-wider text-fd-primary">
               {stat.label}
             </div>
-            <div className="mt-2 text-xs text-fd-muted-foreground">
-              {stat.detail}
-            </div>
+            <div className="mt-2 text-xs text-fd-muted-foreground">{stat.detail}</div>
             <CellMark />
           </div>
         ))}
       </section>
 
       {/* Section Header: Lifecycle Flow */}
-      <section className="border-b border-fd-border px-6 py-10 sm:px-10 bg-fd-card/40 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+      <section className="flex flex-col items-start justify-between gap-4 border-b border-fd-border bg-fd-card/40 px-6 py-10 sm:flex-row sm:items-end sm:px-10">
         <div>
-          <div className="font-mono text-xs uppercase tracking-[0.08em] text-fd-primary font-semibold">
-            DELIVERY LIFECYCLE // 5 KEY STAGES
-          </div>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-fd-foreground">
+          <h2 className="text-2xl font-medium tracking-tight text-fd-foreground sm:text-3xl">
             End-to-End DevOps Pipeline
           </h2>
+          <p className="mt-1 font-mono text-xs uppercase tracking-[0.08em] text-fd-muted-foreground">
+            Delivery Lifecycle · 5 Key Stages
+          </p>
         </div>
-        <p className="max-w-md text-xs sm:text-sm text-fd-muted-foreground">
-          Command runbooks structured by actual software delivery phases, from source control commits to production monitoring.
+        <p className="max-w-md text-xs text-fd-muted-foreground sm:text-sm">
+          Command runbooks structured by software delivery phase, from source control commits to
+          production observability.
         </p>
       </section>
 
-      {/* Hairline Grid: 5 Pipeline Stages */}
-      <section className="grid-cells grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-b border-fd-border">
+      {/* Hairline Grid: 5 Pipeline Stages (stacks cleanly on <lg so zero orphan gap) */}
+      <section className="grid-cells grid-cols-1 border-b border-fd-border lg:grid-cols-5">
         {PIPELINE_STAGES.map((stage) => {
           const Icon = stage.icon
           return (
             <Link
               key={stage.stage}
               href={stage.link}
-              className="card-link group relative p-6 bg-fd-background hover:bg-fd-accent/40 transition-colors flex flex-col justify-between"
+              className="card-link group relative flex flex-col justify-between bg-fd-background p-6 transition-colors hover:bg-fd-accent/40"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-xs text-fd-primary font-bold">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold text-fd-primary">
                     STAGE {stage.stage}
                   </span>
-                  <div className="p-1.5 border border-fd-border bg-fd-card text-fd-muted-foreground group-hover:text-fd-primary transition-colors">
+                  <div className="border border-fd-border bg-fd-card p-1.5 text-fd-muted-foreground transition-colors group-hover:text-fd-primary">
                     <Icon className="size-3.5" />
                   </div>
                 </div>
 
-                <h3 className="text-sm font-semibold text-fd-foreground group-hover:text-fd-primary transition-colors">
+                <h3 className="text-sm font-semibold text-fd-foreground transition-colors group-hover:text-fd-primary">
                   {stage.name}
                 </h3>
 
-                <p className="mt-1.5 text-xs text-fd-muted-foreground leading-relaxed">
+                <p className="mt-1.5 text-xs leading-relaxed text-fd-muted-foreground">
                   {stage.description}
                 </p>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-fd-border flex flex-wrap gap-1 font-mono text-[10px] text-fd-muted-foreground">
+              <div className="mt-5 flex flex-wrap gap-1 border-t border-fd-border pt-3 font-mono text-[10px] text-fd-muted-foreground">
                 {stage.tools.map((t) => (
                   <span key={t} className="border border-fd-border bg-fd-card px-1.5 py-0.5">
                     {t}
@@ -435,87 +449,89 @@ export default function HomePage() {
       </section>
 
       {/* Section Header: Architecture Hubs */}
-      <section className="border-b border-fd-border px-6 py-10 sm:px-10 bg-fd-card/40 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+      <section className="flex flex-col items-start justify-between gap-4 border-b border-fd-border bg-fd-card/40 px-6 py-10 sm:flex-row sm:items-end sm:px-10">
         <div>
-          <div className="font-mono text-xs uppercase tracking-[0.08em] text-fd-primary font-semibold">
-            ARCHITECTURE HUBS // 8 DISCIPLINES
-          </div>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-fd-foreground">
+          <h2 className="text-2xl font-medium tracking-tight text-fd-foreground sm:text-3xl">
             Explore DevOps Categories
           </h2>
+          <p className="mt-1 font-mono text-xs uppercase tracking-[0.08em] text-fd-muted-foreground">
+            Architecture Hubs · 8 Disciplines · 35 Tools
+          </p>
         </div>
-        <p className="max-w-md text-xs sm:text-sm text-fd-muted-foreground">
-          Specialized commands, manifest definitions, and deployment blueprints organized by infrastructure pillar.
+        <p className="max-w-md text-xs text-fd-muted-foreground sm:text-sm">
+          Jump directly into any tool cheatsheet or browse by infrastructure pillar.
         </p>
       </section>
 
-      {/* Hairline Grid: 8 Architecture Hubs (using .grid-cells and .cells-4) */}
+      {/* Hairline Grid: 8 Architecture Hubs with direct tool links */}
       <section className="grid-cells cells-4 sm:grid-cols-2 xl:grid-cols-4 border-b border-fd-border">
         {CATEGORIES.map((cat) => {
           const Icon = cat.icon
           return (
-            <Link
+            <div
               key={cat.slug}
-              href={cat.link}
-              className="card-link group relative p-6 sm:p-8 bg-fd-background hover:bg-fd-accent/40 transition-colors flex flex-col justify-between"
+              className="group relative flex flex-col justify-between bg-fd-background p-6 transition-colors hover:bg-fd-card/50 sm:p-8"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
+                <div className="mb-4 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="p-2 border border-fd-border bg-fd-card text-fd-primary">
+                    <div className="border border-fd-border bg-fd-card p-2 text-fd-primary">
                       <Icon className="size-4" />
                     </div>
                     <span className="font-mono text-[10px] text-fd-muted-foreground">
                       {cat.code}
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-fd-muted-foreground border border-fd-border px-1.5 py-0.5">
+                  <span className="border border-fd-border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fd-muted-foreground">
                     {cat.tools.length} TOOLS
                   </span>
                 </div>
 
-                <h3 className="text-base font-semibold text-fd-foreground group-hover:text-fd-primary transition-colors">
-                  {cat.title}
-                </h3>
+                <Link href={cat.link} className="inline-flex items-center gap-1.5">
+                  <h3 className="text-base font-semibold text-fd-foreground transition-colors hover:text-fd-primary">
+                    {cat.title}
+                  </h3>
+                  <ArrowRight className="size-3.5 text-fd-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-fd-primary" />
+                </Link>
 
-                <p className="mt-2 text-xs text-fd-muted-foreground leading-relaxed">
+                <p className="mt-2 text-xs leading-relaxed text-fd-muted-foreground">
                   {cat.description}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-fd-border">
-                <div className="flex flex-wrap gap-1 font-mono text-[11px] text-fd-muted-foreground">
-                  {cat.tools.slice(0, 3).map((tool) => (
-                    <span key={tool} className="border border-fd-border bg-fd-card px-1.5 py-0.5">
-                      {tool}
-                    </span>
+              <div className="mt-6 border-t border-fd-border pt-4">
+                <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  {cat.tools.map((tool) => (
+                    <Link
+                      key={tool.href}
+                      href={tool.href}
+                      className="border border-fd-border bg-fd-card px-1.5 py-0.5 text-fd-muted-foreground transition-colors hover:border-fd-primary/60 hover:bg-fd-accent hover:text-fd-foreground"
+                    >
+                      {tool.name}
+                    </Link>
                   ))}
-                  {cat.tools.length > 3 && (
-                    <span className="border border-fd-border bg-fd-card px-1.5 py-0.5 text-[10px]">
-                      +{cat.tools.length - 3}
-                    </span>
-                  )}
                 </div>
               </div>
 
               <CellMark />
-            </Link>
+            </div>
           )
         })}
       </section>
 
       {/* Section Header: Incident Quick-Commands */}
-      <section className="border-b border-fd-border px-6 py-10 sm:px-10 bg-fd-card/40 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+      <section className="flex flex-col items-start justify-between gap-4 border-b border-fd-border bg-fd-card/40 px-6 py-10 sm:flex-row sm:items-end sm:px-10">
         <div>
-          <div className="font-mono text-xs uppercase tracking-[0.08em] text-fd-primary font-semibold">
-            EMERGENCY RUNBOOKS // FREQUENT PRODUCTION INCIDENTS
-          </div>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-fd-foreground">
+          <h2 className="text-2xl font-medium tracking-tight text-fd-foreground sm:text-3xl">
             Battle-Tested Incident Commands
           </h2>
+          <p className="mt-1 font-mono text-xs uppercase tracking-[0.08em] text-fd-muted-foreground">
+            Emergency Runbooks · Frequent Production Triage
+          </p>
         </div>
-        <p className="max-w-md text-xs sm:text-sm text-fd-muted-foreground">
-          Instant copy-paste snippets for live triage, cluster recovery, and disk reclamation when production needs immediate action.
+        <p className="max-w-md text-xs text-fd-muted-foreground sm:text-sm">
+          Instant copy-paste snippets for live triage, cluster recovery, and disk reclamation when
+          production needs immediate action.
         </p>
       </section>
 
@@ -525,55 +541,58 @@ export default function HomePage() {
       </section>
 
       {/* Section Header: Engineering Standard */}
-      <section className="border-b border-fd-border px-6 py-10 sm:px-10 bg-fd-card/40 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+      <section className="flex flex-col items-start justify-between gap-4 border-b border-fd-border bg-fd-card/40 px-6 py-10 sm:flex-row sm:items-end sm:px-10">
         <div>
-          <div className="font-mono text-xs uppercase tracking-[0.08em] text-fd-primary font-semibold">
-            ENGINEERING SPECIFICATION // STANDARDS
-          </div>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-medium tracking-tight text-fd-foreground">
+          <h2 className="text-2xl font-medium tracking-tight text-fd-foreground sm:text-3xl">
             Built for High-Velocity Teams
           </h2>
+          <p className="mt-1 font-mono text-xs uppercase tracking-[0.08em] text-fd-muted-foreground">
+            Engineering Specification · Standards
+          </p>
         </div>
-        <p className="max-w-md text-xs sm:text-sm text-fd-muted-foreground">
-          Designed after real incident response and daily operations: instant recall, no broken syntax, and no fluff.
+        <p className="max-w-md text-xs text-fd-muted-foreground sm:text-sm">
+          Designed around real incident response and daily operations: instant recall, clean syntax,
+          and zero fluff.
         </p>
       </section>
 
-      {/* Hairline Grid: Core Features (using .grid-cells and .cells-4) */}
+      {/* Hairline Grid: Core Features */}
       <section className="grid-cells cells-4 sm:grid-cols-2 xl:grid-cols-4 border-b border-fd-border">
-        {FEATURES.map((feat, idx) => (
-          <div key={idx} className="relative p-6 sm:p-8 bg-fd-background">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-fd-muted-foreground">
-              0{idx + 1} // CAPABILITY
+        {FEATURES.map((feat) => {
+          const Icon = feat.icon
+          return (
+            <div key={feat.title} className="relative bg-fd-background p-6 sm:p-8">
+              <div className="inline-flex border border-fd-border bg-fd-card p-2 text-fd-primary">
+                <Icon className="size-4" />
+              </div>
+              <h3 className="mt-4 text-base font-semibold text-fd-foreground">{feat.title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-fd-muted-foreground">
+                {feat.description}
+              </p>
+              <div className="mt-6 border-t border-fd-border pt-3 font-mono text-[11px] text-fd-primary">
+                {feat.detail}
+              </div>
+              <CellMark />
             </div>
-            <h3 className="mt-3 text-base font-semibold text-fd-foreground">
-              {feat.title}
-            </h3>
-            <p className="mt-2 text-xs text-fd-muted-foreground leading-relaxed">
-              {feat.description}
-            </p>
-            <div className="mt-6 pt-3 border-t border-fd-border font-mono text-[11px] text-fd-primary">
-              {feat.detail}
-            </div>
-            <CellMark />
-          </div>
-        ))}
+          )
+        })}
       </section>
 
       {/* Bottom Blueprint Callout Banner */}
-      <section className="border-b border-fd-border px-6 py-16 sm:px-10 sm:py-20 bg-fd-card/60 text-center">
+      <section className="border-b border-fd-border bg-fd-card/60 px-6 py-16 text-center sm:px-10 sm:py-20">
         <div className="mx-auto max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-fd-primary font-semibold mb-3">
-            <Zap className="size-3 text-amber-500" />
-            <span>OPEN SOURCE & COMMUNITY POWERED</span>
+          <div className="mb-3 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-fd-primary">
+            <Zap className="size-3.5" />
+            <span>Open Source &amp; Community Powered</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-fd-foreground">
+          <h2 className="text-3xl font-medium tracking-tight text-fd-foreground sm:text-4xl">
             Accelerate Your Infrastructure Pipeline
           </h2>
 
-          <p className="mt-4 text-sm text-fd-muted-foreground leading-relaxed">
-            Bookmark this command center, share it with your engineering team, or contribute new syntax templates directly on GitHub.
+          <p className="mt-4 text-sm leading-relaxed text-fd-muted-foreground">
+            Bookmark this command center, share it with your engineering team, or contribute new
+            syntax templates directly on GitHub.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
@@ -581,14 +600,14 @@ export default function HomePage() {
               <span>Explore All Cheatsheets</span>
               <ArrowRight className="ms-2 size-4" />
             </Link>
-            <Link href="/contribute" className={button('secondary')}>
+            <Link href="/contribute" className={button('secondary', 'card')}>
               <span>Contribution Guidelines</span>
             </Link>
             <a
               href={site.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className={button('secondary')}
+              className={button('secondary', 'card')}
             >
               <GithubIcon className="me-2 size-4" />
               <span>Star on GitHub</span>

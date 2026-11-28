@@ -1,28 +1,28 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
   ArrowRight,
   ExternalLink,
-  Terminal,
   Cloud,
   Box,
   Server,
-  Shield,
   Activity,
   Quote,
   MapPin,
   Briefcase,
-  Star,
-  BookOpen,
   Sparkles,
-  CheckCircle2,
-  Layers,
-  Globe,
   FileText,
-  User,
 } from 'lucide-react'
 import { GithubIcon, LinkedinIcon, TwitterIcon } from '@/components/icons'
 import { button } from '@/lib/button'
 import { site } from '@/lib/site'
+
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Meet Harshhaa Vardhan Reddy, creator of DevOps Cheatsheet and the ProDevOpsGuyTech open-source ecosystem.',
+  alternates: { canonical: '/about' },
+}
 
 function CellMark() {
   return (
@@ -51,22 +51,48 @@ const SKILL_DOMAINS = [
   {
     category: 'Cloud Infrastructure',
     icon: Cloud,
-    skills: ['AWS (EKS, VPC, IAM, S3, RDS)', 'Microsoft Azure (AKS, VNet)', 'Google Cloud (GKE, VPC)', 'DigitalOcean'],
+    skills: [
+      'AWS (EKS, VPC, IAM, S3, RDS)',
+      'Microsoft Azure (AKS, VNet)',
+      'Google Cloud (GKE, VPC)',
+      'DigitalOcean',
+    ],
   },
   {
     category: 'Containers & Orchestration',
     icon: Box,
-    skills: ['Kubernetes (K8s)', 'Docker Engine', 'Helm v3 Packages', 'Podman & Buildah', 'CRI-O Runtime', 'Red Hat OpenShift'],
+    skills: [
+      'Kubernetes (K8s)',
+      'Docker Engine',
+      'Helm v3 Packages',
+      'Podman & Buildah',
+      'CRI-O Runtime',
+      'Red Hat OpenShift',
+    ],
   },
   {
     category: 'Infrastructure as Code',
     icon: Server,
-    skills: ['HashiCorp Terraform', 'Ansible Automation', 'Puppet Modules', 'Chef Infra', 'AWS CloudFormation', 'Pulumi'],
+    skills: [
+      'HashiCorp Terraform',
+      'Ansible Automation',
+      'Puppet Modules',
+      'Chef Infra',
+      'AWS CloudFormation',
+      'Pulumi',
+    ],
   },
   {
     category: 'CI/CD & Observability',
     icon: Activity,
-    skills: ['GitHub Actions', 'GitLab CI/CD', 'Jenkins Pipelines', 'Prometheus & PromQL', 'Grafana Dashboards', 'ELK Stack'],
+    skills: [
+      'GitHub Actions',
+      'GitLab CI/CD',
+      'Jenkins Pipelines',
+      'Prometheus & PromQL',
+      'Grafana Dashboards',
+      'ELK Stack',
+    ],
   },
 ]
 
@@ -80,13 +106,15 @@ const ECOSYSTEM_PORTALS = [
   {
     title: 'Repositories Central',
     url: 'https://repos.prodevopsguytech.com',
-    description: 'Production automation scripts, Terraform modules, and interview preparation repos.',
+    description:
+      'Production automation scripts, Terraform modules, and interview preparation repos.',
     tag: 'CODE & IAC',
   },
   {
     title: 'DevOps Jobs Portal',
     url: 'https://jobs.prodevopsguytech.com',
-    description: 'Curated career opportunities and job openings for DevOps, SRE, and Cloud Engineers.',
+    description:
+      'Curated career opportunities and job openings for DevOps, SRE, and Cloud Engineers.',
     tag: 'CAREERS',
   },
   {
@@ -104,7 +132,8 @@ const ECOSYSTEM_PORTALS = [
   {
     title: 'Tool Setup Guides',
     url: 'https://devopsguides.site',
-    description: 'Step-by-step production setup, hardening, and configuration guides for 40+ DevOps tools.',
+    description:
+      'Step-by-step production setup, hardening, and configuration guides for 40+ DevOps tools.',
     tag: 'INSTALLATION RUNBOOKS',
   },
 ]
@@ -113,16 +142,16 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-[80rem] border-x border-fd-border bg-fd-background">
       {/* Top Metadata Header Strip */}
-      <div className="flex flex-wrap items-center justify-between border-b border-fd-border bg-fd-card/40 px-6 py-2.5 font-mono text-[11px] text-fd-muted-foreground uppercase tracking-wider sm:px-10">
+      <div className="flex flex-wrap items-center justify-between border-b border-fd-border bg-fd-card/40 px-6 py-2.5 font-mono text-[11px] uppercase tracking-wider text-fd-muted-foreground sm:px-10">
         <div className="flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-emerald-500" />
-          <span className="text-fd-foreground font-semibold">MAINTAINER IDENT</span>
+          <span className="font-semibold text-fd-foreground">MAINTAINER IDENT</span>
           <span className="text-fd-border">//</span>
           <span>PRODEVOPSGUYTECH</span>
         </div>
-        <div className="hidden sm:flex items-center gap-4 text-[10px]">
+        <div className="hidden items-center gap-4 text-[10px] sm:flex">
           <span>LOC: BENGALURU, IN</span>
-          <span>STATUS: DEPLOYING RUNBOOKS</span>
+          <span>STATUS: MAINTAINING RUNBOOKS</span>
         </div>
       </div>
 
@@ -131,8 +160,8 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[auto_1fr]">
           {/* Avatar Column */}
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-            <div className="relative inline-block">
-              <div className="relative size-32 sm:size-36 rounded-full overflow-hidden border-2 border-fd-border bg-black shadow-xl ring-4 ring-fd-muted transition-transform hover:scale-[1.02]">
+            <div className="relative inline-block border border-fd-border bg-fd-card p-1.5">
+              <div className="relative size-32 overflow-hidden bg-fd-background sm:size-36">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="https://avatars.githubusercontent.com/NotHarshhaa"
@@ -140,38 +169,47 @@ export default function AboutPage() {
                   className="size-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-1 -right-1 flex items-center gap-1.5 rounded-full border border-fd-border bg-fd-background px-2.5 py-1 shadow-sm">
-                <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-fd-foreground">
-                  AUTHOR
+              <div className="mt-1.5 flex items-center justify-between border-t border-fd-border px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-fd-foreground">
+                <span>AUTHOR</span>
+                <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                  <span className="size-1.5 rounded-full bg-emerald-500" />
+                  ACTIVE
                 </span>
               </div>
             </div>
 
             {/* Quick Meta Chips */}
-            <div className="mt-5 flex flex-wrap justify-center gap-1.5 font-mono text-[11px] text-fd-muted-foreground lg:justify-start">
-              <span className="border border-fd-border bg-fd-card px-2.5 py-0.5">📍 Bengaluru, India</span>
-              <span className="border border-fd-border bg-fd-card px-2.5 py-0.5">💼 DevOps Engineer</span>
+            <div className="mt-4 flex flex-wrap justify-center gap-1.5 font-mono text-[11px] text-fd-muted-foreground lg:justify-start">
+              <span className="inline-flex items-center gap-1.5 border border-fd-border bg-fd-card px-2.5 py-0.5">
+                <MapPin className="size-3 text-fd-primary" />
+                <span>Bengaluru, India</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 border border-fd-border bg-fd-card px-2.5 py-0.5">
+                <Briefcase className="size-3 text-fd-primary" />
+                <span>DevOps Engineer</span>
+              </span>
             </div>
           </div>
 
           {/* Bio & Details Column */}
           <div>
-            <div className="inline-flex items-center gap-2 border border-fd-border bg-fd-card px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-fd-foreground mb-3">
+            <div className="mb-3 inline-flex items-center gap-2 border border-fd-border bg-fd-card px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-fd-foreground">
               <Sparkles className="size-3 text-fd-primary" />
-              <span>THE ENGINEER BEHIND THE CHEATSHEETS</span>
+              <span>Maintainer &amp; Creator</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-fd-foreground">
+            <h1 className="text-3xl font-medium tracking-tight text-fd-foreground sm:text-4xl lg:text-5xl">
               Harshhaa Vardhan Reddy
             </h1>
 
-            <p className="mt-2 font-mono text-sm sm:text-base text-fd-primary font-medium">
-              Cloud & DevOps Engineer • Open Source Creator • Technical Writer
+            <p className="mt-2 font-mono text-sm font-medium text-fd-primary sm:text-base">
+              Cloud &amp; DevOps Engineer · Open Source Creator · Technical Writer
             </p>
 
-            <p className="mt-4 max-w-2xl text-base text-fd-muted-foreground leading-relaxed">
-              DevOps Engineer on a mission to automate complex cloud architectures, harden Kubernetes deployments, and empower fellow engineers with rigorously verified, copy-paste ready cheat-sheets.
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-fd-muted-foreground">
+              DevOps Engineer on a mission to automate complex cloud architectures, harden
+              Kubernetes deployments, and empower fellow engineers with rigorously verified,
+              copy-paste ready cheat-sheets.
             </p>
 
             {/* Social & Action Links */}
@@ -181,7 +219,7 @@ export default function AboutPage() {
                 <ArrowRight className="ms-2 size-4" />
               </Link>
               <a
-                href="https://github.com/NotHarshhaa"
+                href={site.authorUrl}
                 target="_blank"
                 rel="noreferrer"
                 className={button('secondary')}
@@ -195,7 +233,7 @@ export default function AboutPage() {
                 rel="noreferrer"
                 className={button('secondary')}
               >
-                <LinkedinIcon className="me-2 size-4 text-[#0a66c2]" />
+                <LinkedinIcon className="me-2 size-4 text-fd-primary" />
                 <span>LinkedIn</span>
               </a>
               <a
@@ -204,7 +242,7 @@ export default function AboutPage() {
                 rel="noreferrer"
                 className={button('secondary')}
               >
-                <FileText className="me-2 size-4 text-emerald-500" />
+                <FileText className="me-2 size-4 text-fd-primary" />
                 <span>Dev.to</span>
               </a>
               <a
@@ -213,7 +251,7 @@ export default function AboutPage() {
                 rel="noreferrer"
                 className={button('secondary')}
               >
-                <TwitterIcon className="me-2 size-4 text-sky-500" />
+                <TwitterIcon className="me-2 size-4 text-fd-primary" />
                 <span>Twitter / X</span>
               </a>
             </div>
@@ -222,69 +260,71 @@ export default function AboutPage() {
       </section>
 
       {/* Metrics & Impact Strip */}
-      <section className="grid-cells cells-4 border-b border-fd-border">
+      <section className="grid-cells cells-4 sm:grid-cols-2 xl:grid-cols-4 border-b border-fd-border">
         {STATS.map((stat) => (
-          <div key={stat.label} className="relative p-6 sm:p-8 bg-fd-background">
+          <div key={stat.label} className="relative bg-fd-background p-6 sm:p-8">
             <CellMark />
-            <div className="font-mono text-3xl sm:text-4xl font-medium text-fd-foreground">
+            <div className="font-mono text-3xl font-medium text-fd-foreground sm:text-4xl">
               {stat.value}
             </div>
-            <div className="mt-1 font-mono text-xs uppercase tracking-wider text-fd-primary font-semibold">
+            <div className="mt-1 font-mono text-xs font-semibold uppercase tracking-wider text-fd-primary">
               {stat.label}
             </div>
-            <p className="mt-1 text-xs text-fd-muted-foreground">
-              {stat.detail}
-            </p>
+            <p className="mt-1 text-xs text-fd-muted-foreground">{stat.detail}</p>
           </div>
         ))}
       </section>
 
       {/* Philosophy & Mission (2-Column Grid) */}
-      <section className="grid-cells cells-2 border-b border-fd-border">
-        <div className="relative p-6 sm:p-10 bg-fd-background">
+      <section className="grid-cells cells-2 sm:grid-cols-2 border-b border-fd-border">
+        <div className="relative bg-fd-background p-6 sm:p-10">
           <CellMark />
-          <div className="font-mono text-xs uppercase tracking-[0.08em] text-fd-primary font-semibold mb-2">
-            01 // THE CHALLENGE
-          </div>
-          <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-fd-foreground mb-4">
+          <h2 className="mb-4 text-xl font-medium tracking-tight text-fd-foreground sm:text-2xl">
             Why Most DevOps Documentation Slows You Down
           </h2>
-          <p className="text-sm text-fd-muted-foreground leading-relaxed mb-4">
-            When production clusters throw errors or CI/CD pipelines fail before a critical release, engineers cannot afford to read 40-page theoretical guides, navigate paywalled blogs, or sift through outdated StackOverflow answers with deprecated CLI flags.
+          <p className="mb-4 text-sm leading-relaxed text-fd-muted-foreground">
+            When production clusters throw errors or CI/CD pipelines fail before a critical release,
+            engineers cannot afford to read 40-page theoretical guides, navigate paywalled blogs, or
+            sift through outdated answers with deprecated CLI flags.
           </p>
-          <ul className="space-y-2 text-xs text-fd-muted-foreground font-mono">
+          <ul className="space-y-2 font-mono text-xs text-fd-muted-foreground">
             <li className="flex items-center gap-2">
-              <span className="text-red-500">✕</span> Deprecated flags and broken commands in generic tutorials
+              <span className="text-fd-primary">✕</span> Deprecated flags and broken commands in
+              generic tutorials
             </li>
             <li className="flex items-center gap-2">
-              <span className="text-red-500">✕</span> Unhelpful boilerplate without context for real outages
+              <span className="text-fd-primary">✕</span> Unhelpful boilerplate without context for
+              real outages
             </li>
             <li className="flex items-center gap-2">
-              <span className="text-red-500">✕</span> Fragmented bookmarks scattered across dozens of vendor sites
+              <span className="text-fd-primary">✕</span> Fragmented bookmarks scattered across
+              dozens of vendor sites
             </li>
           </ul>
         </div>
 
-        <div className="relative p-6 sm:p-10 bg-fd-background">
+        <div className="relative bg-fd-background p-6 sm:p-10">
           <CellMark />
-          <div className="font-mono text-xs uppercase tracking-[0.08em] text-emerald-500 font-semibold mb-2">
-            02 // THE RUNBOOK PHILOSOPHY
-          </div>
-          <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-fd-foreground mb-4">
+          <h2 className="mb-4 text-xl font-medium tracking-tight text-fd-foreground sm:text-2xl">
             Engineered for Zero-Fluff, Production Reliability
           </h2>
-          <p className="text-sm text-fd-muted-foreground leading-relaxed mb-4">
-            Every cheatsheet in this project is distilled from real production engineering workflows. Tested on live Kubernetes clusters, cloud environments, and pipeline runners, each command is ready to copy, paste, and run with confidence.
+          <p className="mb-4 text-sm leading-relaxed text-fd-muted-foreground">
+            Every cheatsheet in this project is distilled from real production engineering
+            workflows. Tested on live Kubernetes clusters, cloud environments, and pipeline runners,
+            each command is ready to copy, paste, and run with confidence.
           </p>
-          <ul className="space-y-2 text-xs text-fd-muted-foreground font-mono">
+          <ul className="space-y-2 font-mono text-xs text-fd-muted-foreground">
             <li className="flex items-center gap-2">
-              <span className="text-emerald-500">✓</span> 100% verified syntax tested against current tool versions
+              <span className="text-emerald-600 dark:text-emerald-400">✓</span> Verified syntax
+              checked against current tool versions
             </li>
             <li className="flex items-center gap-2">
-              <span className="text-emerald-500">✓</span> Instant copy-to-clipboard buttons and full-text ⌘K search
+              <span className="text-emerald-600 dark:text-emerald-400">✓</span> Instant
+              copy-to-clipboard buttons and full-text ⌘K search
             </li>
             <li className="flex items-center gap-2">
-              <span className="text-emerald-500">✓</span> Operational categorization from Day-0 setup to Day-2 debugging
+              <span className="text-emerald-600 dark:text-emerald-400">✓</span> Operational
+              categorization from Day-0 setup to Day-2 debugging
             </li>
           </ul>
         </div>
@@ -292,23 +332,24 @@ export default function AboutPage() {
 
       {/* Core Competencies Matrix */}
       <section className="border-b border-fd-border px-6 py-12 sm:px-10 sm:py-16">
-        <div className="font-mono text-xs uppercase tracking-[0.08em] text-fd-primary font-semibold mb-2">
-          TECHNICAL MATRIX // 35+ TOOLS
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-fd-foreground mb-8">
-          Core Competencies & Technology Stack
+        <h2 className="mb-2 text-2xl font-medium tracking-tight text-fd-foreground sm:text-3xl">
+          Core Competencies &amp; Technology Stack
         </h2>
+        <p className="mb-8 font-mono text-xs uppercase tracking-[0.08em] text-fd-muted-foreground">
+          Technical Matrix · 35+ Tools
+        </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid-cells cells-2 sm:grid-cols-2">
           {SKILL_DOMAINS.map((domain) => {
             const Icon = domain.icon
             return (
-              <div key={domain.category} className="border border-fd-border bg-fd-card p-6">
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="flex size-7 items-center justify-center border border-fd-border bg-fd-background">
+              <div key={domain.category} className="relative bg-fd-background p-6 sm:p-8">
+                <CellMark />
+                <div className="mb-4 flex items-center gap-2.5">
+                  <div className="flex size-7 items-center justify-center border border-fd-border bg-fd-card">
                     <Icon className="size-4 text-fd-primary" />
                   </div>
-                  <h3 className="font-mono text-xs uppercase tracking-wider text-fd-foreground font-semibold">
+                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-fd-foreground">
                     {domain.category}
                   </h3>
                 </div>
@@ -316,7 +357,7 @@ export default function AboutPage() {
                   {domain.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="border border-fd-border bg-fd-background px-2.5 py-1 font-mono text-xs text-fd-muted-foreground hover:text-fd-foreground hover:border-fd-primary/50 transition-colors"
+                      className="border border-fd-border bg-fd-card px-2.5 py-1 font-mono text-xs text-fd-muted-foreground"
                     >
                       {skill}
                     </span>
@@ -330,35 +371,33 @@ export default function AboutPage() {
 
       {/* ProDevOpsGuyTech Ecosystem Portals */}
       <section className="border-b border-fd-border px-6 py-12 sm:px-10 sm:py-16">
-        <div className="font-mono text-xs uppercase tracking-[0.08em] text-fd-primary font-semibold mb-2">
-          ECOSYSTEM // OPEN RESOURCES
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-fd-foreground mb-3">
+        <h2 className="mb-2 text-2xl font-medium tracking-tight text-fd-foreground sm:text-3xl">
           Explore The ProDevOpsGuyTech Network
         </h2>
-        <p className="text-sm text-fd-muted-foreground max-w-2xl mb-8 leading-relaxed">
-          Beyond the DevOps Cheatsheet, explore our sister portals dedicated to career advancement, tool installation guides, and deep-dive cloud architectures.
+        <p className="mb-8 max-w-2xl text-sm leading-relaxed text-fd-muted-foreground">
+          Beyond the DevOps Cheatsheet, explore sister portals dedicated to career advancement,
+          tool installation guides, and deep-dive cloud architectures.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid-cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {ECOSYSTEM_PORTALS.map((portal) => (
             <a
               key={portal.title}
               href={portal.url}
               target="_blank"
               rel="noreferrer"
-              className="group border border-fd-border bg-fd-card p-6 transition-all hover:border-fd-primary/60 hover:bg-fd-background"
+              className="group bg-fd-background p-6 transition-colors hover:bg-fd-card"
             >
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="border border-fd-border bg-fd-background px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-fd-primary font-semibold">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span className="border border-fd-border bg-fd-card px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-fd-primary">
                   {portal.tag}
                 </span>
                 <ExternalLink className="size-3.5 text-fd-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fd-primary" />
               </div>
-              <h3 className="font-mono text-sm font-semibold text-fd-foreground group-hover:text-fd-primary transition-colors mb-2">
+              <h3 className="mb-2 font-mono text-sm font-semibold text-fd-foreground transition-colors group-hover:text-fd-primary">
                 {portal.title}
               </h3>
-              <p className="text-xs text-fd-muted-foreground leading-relaxed">
+              <p className="text-xs leading-relaxed text-fd-muted-foreground">
                 {portal.description}
               </p>
             </a>
@@ -367,25 +406,25 @@ export default function AboutPage() {
       </section>
 
       {/* Quote Banner */}
-      <section className="border-b border-fd-border px-6 py-14 sm:px-10 sm:py-16 bg-fd-card/40 text-center">
-        <Quote className="mx-auto mb-4 size-8 text-fd-primary/40" />
-        <blockquote className="mx-auto max-w-2xl font-mono text-lg sm:text-xl font-medium text-fd-foreground leading-relaxed">
+      <section className="border-b border-fd-border bg-fd-card/40 px-6 py-14 text-center sm:px-10 sm:py-16">
+        <Quote className="mx-auto mb-4 size-8 text-fd-primary/50" />
+        <blockquote className="mx-auto max-w-2xl font-mono text-lg font-medium leading-relaxed text-fd-foreground sm:text-xl">
           &ldquo;DevOps is not a goal, but a never-ending process of continual improvement.&rdquo;
         </blockquote>
         <p className="mt-3 font-mono text-xs uppercase tracking-wider text-fd-muted-foreground">
           — Jez Humble, Co-Author of Continuous Delivery
         </p>
 
-        <div className="mt-8 flex justify-center gap-3">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/docs" className={button('primary')}>
-            <span>Explore All 35+ Cheatsheets</span>
+            <span>Explore All Cheatsheets</span>
             <ArrowRight className="ms-2 size-4" />
           </Link>
           <a
-            href="https://github.com/NotHarshhaa/devops-cheatsheet"
+            href={site.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className={button('secondary')}
+            className={button('secondary', 'card')}
           >
             <GithubIcon className="me-2 size-4" />
             <span>Star on GitHub</span>

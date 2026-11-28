@@ -33,10 +33,9 @@ function twoLines(text: string): [string, string] {
   return [words.slice(0, best).join(' '), words.slice(best).join(' ')]
 }
 
-const [first, second] = twoLines(site.description)
+const [first, second] = twoLines('Production DevOps Command Cheatsheets')
 // The same description as the site's root social card, app/og/image.png/route.tsx.
-const description =
-  'Typed events, Standard Webhooks signing, and transactional publish on PostgreSQL.'
+const description = site.description
 
 const plus = (x: number, y: number) =>
   `<path d="M${x + 0.5} ${y - 8}V${y + 9}M${x - 8} ${y + 0.5}H${x + 9}" stroke="${colors.mark}"/>`

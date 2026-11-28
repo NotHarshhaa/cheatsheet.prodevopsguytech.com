@@ -1,13 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { Terminal, Check, Copy, Activity, ShieldCheck } from 'lucide-react'
+import Link from 'next/link'
+import { Terminal, Check, Copy, ArrowUpRight } from 'lucide-react'
+import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button'
 
 const TABS = [
   {
     id: 'k8s',
     label: 'k8s-pod.yaml',
     tag: 'KUBERNETES',
+    href: '/docs/containerization/kubernetes',
     command: 'kubectl apply -f deployment.yaml',
     output: [
       'deployment.apps/production-api created',
@@ -47,6 +50,7 @@ spec:
     id: 'docker',
     label: 'Dockerfile',
     tag: 'DOCKER',
+    href: '/docs/containerization/docker',
     command: 'docker buildx build --platform linux/amd64,linux/arm64 -t app:latest .',
     output: [
       '[+] Building 14.2s (18/18) FINISHED',
@@ -76,6 +80,7 @@ CMD ["dist/index.js"]`,
     id: 'terraform',
     label: 'main.tf',
     tag: 'TERRAFORM',
+    href: '/docs/infrastructure-management/terraform',
     command: 'terraform apply -auto-approve',
     output: [
       'aws_vpc.main: Creating...',
@@ -109,6 +114,7 @@ CMD ["dist/index.js"]`,
     id: 'cicd',
     label: 'ci-cd.yml',
     tag: 'GITHUB ACTIONS',
+    href: '/docs/ci-cd/github-actions',
     command: 'gh workflow run deploy-production.yml',
     output: [
       '✓ Created workflow_dispatch event for deploy-production.yml',
@@ -141,6 +147,7 @@ jobs:
     id: 'promql',
     label: 'alerts.yaml',
     tag: 'PROMETHEUS',
+    href: '/docs/monitoring/prometheus',
     command: 'promtool check rules alerts.yaml',
     output: [
       'Checking alerts.yaml',
@@ -169,56 +176,63 @@ jobs:
 
 export function HeroTerminal() {
   const [activeTab, setActiveTab] = useState(0)
-  const [copied, setCopied] = useState(false)
-
   const tab = TABS[activeTab]
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(tab.code)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
+  const [copied, onCopy] = useCopyButton(async () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      await navigator.clipboard.writeText(tab.code)
+    }
+  })
 
   return (
-    <div className="border border-fd-border bg-fd-card font-mono text-xs shadow-lg">
+    <div className="border border-fd-border bg-fd-card font-mono text-xs">
       {/* Terminal Title Bar */}
-      <div className="flex flex-wrap items-center justify-between border-b border-fd-border bg-fd-muted/40 px-3 py-2 sm:px-4">
-        {/* Window Chrome / Status Dots */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border bg-fd-muted/40 px-3 py-2 sm:px-4">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-red-500/80" />
             <span className="size-2.5 rounded-full bg-amber-500/80" />
             <span className="size-2.5 rounded-full bg-emerald-500/80" />
           </div>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-fd-foreground flex items-center gap-1.5">
+          <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-fd-foreground">
             <Terminal className="size-3.5 text-fd-primary" />
             <span>CONSOLE // {tab.label}</span>
           </span>
-          <span className="hidden sm:inline border border-fd-border bg-fd-background px-1.5 py-0.2 text-[9px] uppercase tracking-wider text-fd-primary font-bold">
+          <span className="hidden sm:inline border border-fd-border bg-fd-background px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-fd-primary">
             {tab.tag}
           </span>
         </div>
 
-        {/* Tab Switchers */}
-        <div className="flex items-center gap-1">
-          {TABS.map((t, idx) => (
-            <button
-              key={t.id}
-              onClick={() => setActiveTab(idx)}
-              className={`border-b-2 px-2.5 py-1 text-[11px] transition-colors cursor-pointer ${
-                activeTab === idx
-                  ? 'border-fd-primary text-fd-foreground font-semibold bg-fd-background'
-                  : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+        {/* Tab Switchers + Actions */}
+        <div className="flex max-w-full items-center gap-2">
+          <div
+            role="tablist"
+            aria-label="Production manifest examples"
+            className="flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0"
+          >
+            {TABS.map((t, idx) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === idx}
+                onClick={() => setActiveTab(idx)}
+                className={`shrink-0 border-b-2 px-2.5 py-1 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring cursor-pointer ${
+                  activeTab === idx
+                    ? 'border-fd-primary bg-fd-background font-semibold text-fd-foreground'
+                    : 'border-transparent text-fd-muted-foreground hover:text-fd-foreground'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
-            onClick={handleCopy}
-            className="ms-2 flex items-center gap-1 border border-fd-border bg-fd-background px-2.5 py-1 text-[11px] text-fd-muted-foreground hover:text-fd-foreground hover:border-fd-primary transition-colors cursor-pointer"
-            title="Copy snippet"
+            onClick={onCopy}
+            aria-label={copied ? 'Copied snippet' : `Copy ${tab.label} snippet`}
+            className="pressable shrink-0 flex items-center gap-1.5 border border-fd-border bg-fd-background px-2.5 py-1 text-[11px] text-fd-muted-foreground transition-colors hover:border-fd-primary hover:text-fd-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring cursor-pointer"
           >
             {copied ? (
               <>
@@ -236,31 +250,34 @@ export function HeroTerminal() {
       </div>
 
       {/* Terminal Command Execution Bar */}
-      <div className="border-b border-fd-border bg-fd-background px-4 py-2 text-[11px] text-fd-muted-foreground flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border bg-fd-background px-4 py-2 text-[11px] text-fd-muted-foreground">
+        <div className="flex min-w-0 items-center gap-2 overflow-x-auto">
           <span className="text-fd-primary font-bold select-none">$</span>
-          <span className="text-fd-foreground font-semibold">{tab.command}</span>
+          <span className="whitespace-nowrap font-semibold text-fd-foreground">{tab.command}</span>
         </div>
-        <div className="flex items-center gap-2 text-[10px]">
-          <span className="size-1.5 rounded-full bg-emerald-500" />
-          <span className="text-fd-muted-foreground uppercase">NODE: CLOUD-EDGE-01</span>
-        </div>
+        <Link
+          href={tab.href}
+          className="inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-fd-primary hover:underline underline-offset-4"
+        >
+          <span>Open {tab.tag} Cheatsheet</span>
+          <ArrowUpRight className="size-3" />
+        </Link>
       </div>
 
       {/* Code Display Area */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-fd-border">
+      <div className="grid grid-cols-1 divide-y divide-fd-border lg:grid-cols-12 lg:divide-x lg:divide-y-0">
         {/* Code Content */}
-        <div className="lg:col-span-7 p-4 overflow-x-auto bg-fd-card/40 max-h-[380px]">
-          <pre className="text-[12px] leading-relaxed text-fd-foreground font-mono">
+        <div className="max-h-[380px] overflow-auto bg-fd-card/40 p-4 lg:col-span-7">
+          <pre className="font-mono text-[12px] leading-relaxed text-fd-foreground">
             <code>{tab.code}</code>
           </pre>
         </div>
 
         {/* Live Output Simulation */}
-        <div className="lg:col-span-5 p-4 bg-fd-background max-h-[380px] overflow-y-auto">
-          <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-fd-border text-[10px] uppercase font-bold tracking-widest text-fd-muted-foreground">
-            <span>LIVE EXECUTION OUTPUT</span>
-            <span className="text-emerald-500">200 OK</span>
+        <div className="max-h-[380px] overflow-y-auto bg-fd-background p-4 lg:col-span-5">
+          <div className="mb-2 flex items-center justify-between border-b border-fd-border pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-fd-muted-foreground">
+            <span>EXECUTION PREVIEW</span>
+            <span className="text-emerald-600 dark:text-emerald-400">EXIT 0</span>
           </div>
           <div className="space-y-1.5 text-[11px]">
             {tab.output.map((line, i) => (
@@ -268,10 +285,12 @@ export function HeroTerminal() {
                 key={i}
                 className={
                   line.startsWith('✓') || line.includes('SUCCESS')
-                    ? 'text-emerald-500 font-semibold'
-                    : line.startsWith('Apply complete') || line.startsWith('Running job') || line.includes('Outputs:')
-                    ? 'text-fd-primary font-medium'
-                    : 'text-fd-muted-foreground'
+                    ? 'font-semibold text-emerald-600 dark:text-emerald-400'
+                    : line.startsWith('Apply complete') ||
+                        line.startsWith('Running job') ||
+                        line.includes('Outputs:')
+                      ? 'font-medium text-fd-primary'
+                      : 'text-fd-muted-foreground'
                 }
               >
                 {line}
@@ -282,14 +301,14 @@ export function HeroTerminal() {
       </div>
 
       {/* Bottom Telemetry Status Bar */}
-      <div className="flex flex-wrap items-center justify-between border-t border-fd-border bg-fd-muted/30 px-4 py-1.5 text-[10px] text-fd-muted-foreground uppercase tracking-wider">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-fd-border bg-fd-muted/30 px-4 py-1.5 text-[10px] uppercase tracking-wider text-fd-muted-foreground">
         <div className="flex items-center gap-3">
-          <span>PARSER: VERIFIED</span>
+          <span>SYNTAX: VERIFIED</span>
           <span className="text-fd-border">//</span>
-          <span>COMPLIANCE: CIS HARDENED</span>
+          <span>HARDENED DEFAULTS</span>
         </div>
         <div className="flex items-center gap-3">
-          <span>FORMAT: YAML / HCL / BASH</span>
+          <span>FORMAT: YAML · DOCKERFILE · HCL</span>
           <span className="text-fd-border">//</span>
           <span>READY TO COPY</span>
         </div>

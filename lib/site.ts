@@ -1,11 +1,13 @@
 export const site = {
   name: 'DevOps Cheatsheet',
-  description: 'Production DevOps Command Cheatsheets, instant syntax, cloud architecture templates, and automation scripts.',
+  description:
+    'Production DevOps command cheatsheets, instant CLI syntax, cloud architecture templates, and incident runbooks.',
   url: 'https://cheatsheet.prodevopsguytech.com',
   version: '2.0.0',
   author: 'Harshhaa',
   githubUrl: 'https://github.com/NotHarshhaa/devops-cheatsheet',
-  contentUrl: 'https://github.com/NotHarshhaa/devops-cheatsheet/blob/master/cheatsheets',
+  repoUrl: 'https://github.com/NotHarshhaa/cheatsheet.prodevopsguytech.com',
+  contentUrl: 'https://github.com/NotHarshhaa/cheatsheet.prodevopsguytech.com/blob/master/content/docs',
   authorUrl: 'https://github.com/NotHarshhaa',
   communityUrl: 'https://prodevopsguytech.com',
 } as const

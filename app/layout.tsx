@@ -10,19 +10,6 @@ import { ogRevision, ogSize } from '@/lib/og'
 import { site } from '@/lib/site'
 import './global.css'
 
-if (process.env.NODE_ENV === 'development') {
-  const originalError = console.error
-  console.error = (...args: unknown[]) => {
-    if (
-      typeof args[0] === 'string' &&
-      args[0].includes('Encountered a script tag')
-    ) {
-      return
-    }
-    originalError.apply(console, args)
-  }
-}
-
 const sans = Geist({ subsets: ['latin'], variable: '--font-sans' })
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' })
 const image = { url: `/og/image.png?v=${ogRevision}`, ...ogSize, alt: site.name }
